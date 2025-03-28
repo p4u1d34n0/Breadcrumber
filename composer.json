@@ -1,0 +1,17 @@
+{
+    "name": "pauldean/breadcrumber",
+    "description": "Breadcrumb maker",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Navigation\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Paul Dean",
+            "email": "pauldeano@icloud.com"
+        }
+    ],
+    "require": {}
+}

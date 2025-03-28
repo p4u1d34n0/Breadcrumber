@@ -1,0 +1,100 @@
+# Breadcrumb Class
+
+## Overview
+The `Breadcrumb` class provides a simple way to manage and render breadcrumb navigation in PHP. It supports structured data (`schema.org`) for SEO benefits and allows easy manipulation of breadcrumb items.
+
+## Features
+- Add breadcrumb items dynamically
+- Remove the last breadcrumb if needed
+- Generate a breadcrumb trail as an **array**
+- Render HTML output with links
+- Generate **structured data (JSON-LD)** for SEO
+- Auto-detects site URL from `$_SERVER`
+
+## Installation
+Simply include the `Breadcrumb.php` file in your project:
+
+```php
+require_once 'Breadcrumb.php';
+use Navigation\Breadcrumb;
+```
+
+## Usage
+### Creating a Breadcrumb Instance
+```php
+$breadcrumb = new Breadcrumb('/'); // Base URL
+```
+
+### Adding Breadcrumbs
+```php
+$breadcrumb->add('Home', '/');
+$breadcrumb->add('Products', '/products');
+$breadcrumb->add('Laptops', '/products/laptops');
+```
+
+### Removing the Last Item
+```php
+$breadcrumb->pop(); // Removes 'Laptops'
+```
+
+### Getting the Breadcrumb Trail
+```php
+print_r($breadcrumb->getTrail());
+```
+**Output:**
+```php
+[
+    ['label' => 'Home', 'url' => '/'],
+    ['label' => 'Products', 'url' => '/products']
+]
+```
+
+### Rendering the Breadcrumbs (HTML + Schema Markup)
+```php
+echo $breadcrumb->render();
+```
+**Output:**
+```html
+<a href="https://example.com/">Home</a> /
+<a href="https://example.com/products">Products</a>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://example.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Products",
+            "item": "https://example.com/products"
+        }
+    ]
+}
+</script>
+```
+
+## Methods
+### `__construct(string $baseUrl = '/')`
+- **Creates a new breadcrumb instance with a base URL**
+
+### `add(string $label, string $url): void`
+- **Adds a breadcrumb item**
+
+### `pop(): void`
+- **Removes the last breadcrumb item**
+
+### `getTrail(): array`
+- **Returns an array of breadcrumb items**
+
+### `render(string $separator = ' / '): string`
+- **Returns the breadcrumb HTML + schema markup**
+
+## License
+MIT License
+
